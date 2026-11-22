@@ -194,21 +194,17 @@ document.addEventListener("DOMContentLoaded", () => {
       return;
     }
 
-    // OWNER всегда попадает в панель владельца
-    const owner = available.find(item => item.role === "owner");
-
-    if (owner) {
-      window.location.assign(owner.path);
+    // Respect the explicitly selected cabinet when this account has that role.
+    // An OWNER who is also a foreman must be able to open the foreman cabinet.
+    const preferred = available.find(item => item.role === requestedRole);
+    if (preferred) {
+      window.location.replace(preferred.path);
       return;
     }
 
-    // Запрошенный кабинет — только если есть такая роль
-    const preferred = available.find(
-      item => item.role === requestedRole
-    );
-
-    if (preferred) {
-      window.location.assign(preferred.path);
+    if (requestedRole && destinations.some(item => item.role === requestedRole)) {
+      setMessage("Для выбранного кабинета нет назначенной роли. Доступные кабинеты показаны ниже.");
+      showRoleChoice(available);
       return;
     }
 
