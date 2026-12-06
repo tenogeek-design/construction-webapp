@@ -102,7 +102,7 @@
       const stagesLink=el('a','owner-project-open','Этапы и смета');stagesLink.href='/project-workspace.html?id='+encodeURIComponent(p.id)+'&from=owner#stages';
       const dailyLink=el('a','owner-project-open','Отчёты по этапам');dailyLink.href='/project-workspace.html?id='+encodeURIComponent(p.id)+'&from=owner#reports';
       const editBtn=el('button','owner-project-edit',access.update?'Редактировать':'Просмотр');editBtn.type='button';editBtn.addEventListener('click',()=>edit(p));
-      const apartmentLink=el('a','owner-project-open','Контроль квартиры');apartmentLink.href='/apartment-control.html?id='+encodeURIComponent(p.id);
+      const apartmentLink=el('a','owner-project-open','Контроль квартиры');apartmentLink.href='/apartment-control.html?id='+encodeURIComponent(p.id)+'&from=owner';
       const estimateLink=el('a','owner-project-open','Оценка квартиры');
       estimateLink.href='https://construction-group-apartment-estimates.vernalelderberry128.chatgpt.site/?project='+encodeURIComponent(p.id);
       estimateLink.target='_blank';
