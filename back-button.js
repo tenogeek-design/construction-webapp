@@ -36,11 +36,10 @@
  const rootTab=owner?"dashboard":"home";
  let active=tabs&&tabs.has(location.hash.slice(1))?location.hash.slice(1):rootTab;
  const stack=[];
- let skip=false;
  function remember(next){
   if(!tabs||!tabs.has(next)||next===active)return;
-  if(!skip){stack.push(active);if(stack.length>40)stack.shift();}
-  active=next;skip=false;
+  stack.push(active);if(stack.length>40)stack.shift();
+  active=next;
  }
  document.addEventListener("click",event=>{
   if(owner){
@@ -58,8 +57,8 @@
   if(auth){location.assign("/");return}
   if(tabs){
    let previous=stack.pop();
-   if(previous&&previous!==active){skip=true;active=previous;location.hash="#"+previous;return}
-   if(active!==rootTab){skip=true;active=rootTab;location.hash="#"+rootTab;return}
+   if(previous&&previous!==active){active=previous;location.hash="#"+previous;return}
+   if(active!==rootTab){active=rootTab;location.hash="#"+rootTab;return}
    if(usableRef()&&history.length>1){history.back();return}
    location.assign("/");return;
   }
@@ -69,7 +68,7 @@
   location.assign(currentCab.home);
  }
  function anchor(label,url,cls="cg-nav-home"){
-  const a=document.createElement("a");a.href=url;a.textContent=label;a.className=cls;return a;
+  const a=document.createElement("a");const u=new URL(url,location.origin);a.href=(u.pathname===path&&u.hash&&!u.search)?u.hash:url;a.textContent=label;a.className=cls;return a;
  }
  function init(){
   if(document.getElementById("cgNav2026"))return;
