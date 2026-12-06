@@ -22,6 +22,7 @@ function validatePlan(p){
      !optionalAmount(st.budget)||!textLength(st.owner||"",100)||!textLength(st.notes||"",1400)||
      !Array.isArray(st.tasks)||st.tasks.length>35) return "Invalid stage data";
   if(!st.tasks.every(t=>textLength(t.id,75)&&textLength(t.title,200)&&typeof t.done==="boolean"))return "Invalid stage tasks";
+  if(st.status==="done"&&st.tasks.some(t=>!t.done))return "Complete the stage checklist before OWNER acceptance";
  }
  if(!Array.isArray(p.materials)||p.materials.length>120||
    !p.materials.every(m=>textLength(m.id,75)&&textLength(m.name,170)&&textLength(m.quantity||"",70)&&
@@ -93,9 +94,17 @@ export default async function handler(req,res){
     a.planned+=total*rate;a.completed+=Math.max(0,done)*rate;a.positions++;
     return a;
    },{planned:0,completed:0,positions:0});
+   const actors=[...new Set((hr.data||[]).map(h=>h.changed_by).filter(Boolean))];
+   let staff=[];
+   if(actors.length){
+    const people=await db.from("employees").select("user_id,full_name").in("user_id",actors);
+    if(!people.error)staff=people.data||[];
+   }
+   const nameMap=new Map(staff.map(e=>[e.user_id,e.full_name]));
+   const audit=(hr.data||[]).map(h=>({...h,changedByName:nameMap.get(h.changed_by)||(h.changed_by===user.id?"Вы":"Участник проекта")}));
    return res.status(200).json({project,isOwner,revision:planRow?.revision||0,
     plan:planRow?.plan||null,updatedAt:planRow?.updated_at||null,
-    history:hr.data||[],reports:rr.data||[],progress});
+    history:audit,reports:rr.data||[],progress});
   }
   const plan=body.plan;
   if(!Number.isInteger(body.expectedRevision)||body.expectedRevision<0)
