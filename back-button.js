@@ -91,7 +91,7 @@
    "#cgNav2026 .cg-nav-back,#cgNav2026 .cg-nav-home,#cgNav2026 .cg-nav-menu summary{min-height:36px;padding:8px 9px;font-size:10px}",
    "#cgNav2026 .cg-nav-identity{display:none}#cgNav2026 .cg-nav-dropdown{left:auto;right:-4px;min-width:min(240px,calc(100vw - 20px))}",
    "body:has(.admin-layout) .admin-layout .sidebar{top:48px!important}}",
-   "@media(max-width:380px){#cgNav2026 .cg-nav-home.cg-nav-site{display:none!important}}"
+   "@media(max-width:520px){#cgNav2026 .cg-nav-home.cg-nav-site{display:none!important}}"
   ].join("\n");
   document.head.append(css);
   const bar=document.createElement("nav");bar.id="cgNav2026";bar.setAttribute("aria-label","Навигация CONSTRUCTION GROUP");
