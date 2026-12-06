@@ -240,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const buttons = new Map();
 
-  function navigate(tab) {
+  function navigate(tab, updateHistory = true) {
     const validTabs = items.map(item => item.id);
 
     if (!validTabs.includes(tab)) {
@@ -279,6 +279,9 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     root.dataset.cgTab = tab;
+    if (updateHistory && window.location.hash !== "#" + tab) {
+      window.history.pushState({cgWorkerTab:tab}, "", "#" + tab);
+    }
   }
 
   for (const item of items) {
@@ -286,6 +289,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     button.type = "button";
     button.className = "cg-nav-button";
+    button.dataset.tab = item.id;
     button.textContent = item.text;
 
     button.addEventListener("click", () => {
@@ -398,7 +402,11 @@ document.addEventListener("DOMContentLoaded", () => {
   // СТАРТОВЫЙ ЭКРАН
   // ==========================================
 
-  navigate("home");
+  const initialTab = window.location.hash.slice(1);
+  navigate(items.some(item => item.id === initialTab) ? initialTab : "home", false);
+  const restoreTab = () => navigate(window.location.hash.slice(1) || "home", false);
+  window.addEventListener("popstate", restoreTab);
+  window.addEventListener("hashchange", restoreTab);
 
   console.log(
     "CONSTRUCTION GROUP: компактный кабинет активен"
