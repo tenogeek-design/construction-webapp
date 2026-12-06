@@ -106,7 +106,7 @@
  }
  function reportHTML(){
   $("reportsList").innerHTML=reports.length?reports.map(r=>'<div class="reportrow"><span>'+esc(r.work_date)+'</span><span>'+esc((r.description||"Без описания").slice(0,115))+'</span><b>'+esc({submitted:"На проверке",approved:"Подтверждён",draft:"Черновик",rejected:"Отклонён",changes_requested:"На исправлении"}[r.status]||r.status)+'</b></div>').join(""):'<p class="muted">Дневных отчётов пока нет.</p>';
-  $("revisionHistory").innerHTML=changes.length?changes.map(r=>'<div class="reportrow"><span>Версия '+r.revision+'</span><b>'+esc(new Date(r.changed_at).toLocaleString("ru-RU"))+'</b></div>').join(""):'<p class="muted">История появится после первого сохранения.</p>';
+  $("revisionHistory").innerHTML=changes.length?changes.map(r=>'<div class="reportrow"><span>Версия '+r.revision+' · '+esc(r.changedByName||"Участник проекта")+'</span><b>'+esc(new Date(r.changed_at).toLocaleString("ru-RU"))+'</b></div>').join(""):'<p class="muted">История появится после первого сохранения.</p>';
  }
  function render(){
   about();indicators();phaseHTML();materialHTML();issueHTML();reportHTML();
@@ -186,7 +186,7 @@
   try{
    const r=await api("/api/apartment-control","POST",{projectId,expectedRevision:revision,plan});
    revision=r.revision;dirty=false;
-   changes.unshift({revision,changed_at:new Date().toISOString()});reportHTML();
+   changes.unshift({revision,changed_at:new Date().toISOString(),changedByName:"Вы"});reportHTML();
    msg("Версия "+revision+" · сохранено");notice("План сохранён и доступен OWNER / бригадиру.","ok");
   }catch(e){notice("Ошибка сохранения: "+e.message,"bad");if(e.status===409)msg("Конфликт версий — сначала обнови данные")}
   finally{busy=false;$("savePlan").disabled=false}
