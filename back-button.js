@@ -32,7 +32,7 @@
   worker:[["home","Главная"],["projects","Объекты"],["tasks","Задачи"],["time","Табель"],["salary","Зарплата"]],
   client:[["requests","Заявки"],["projects","Объекты"],["reports","Отчёты"]]
  };
- const tabs=owner||foreman?new Set(sections[role].map(x=>x[0])):null;
+ const tabs=owner||foreman||worker?new Set(sections[role].map(x=>x[0])):null;
  const rootTab=owner?"dashboard":"home";
  let active=tabs&&tabs.has(location.hash.slice(1))?location.hash.slice(1):rootTab;
  const stack=[];
@@ -48,8 +48,14 @@
   }else if(foreman){
    const b=event.target.closest("#cgControlCenter .cg-menu-button");
    if(b?.dataset.page)remember(b.dataset.page);
+  }else if(worker){
+   const b=event.target.closest("#workerContent .cg-nav-button");
+   if(b?.dataset.tab)remember(b.dataset.tab);
   }
  },true);
+ document.addEventListener("cg:foreman:navigate",event=>{
+  if(foreman&&event.detail?.to)remember(event.detail.to);
+ });
  window.addEventListener("hashchange",()=>{if(tabs)remember(location.hash.slice(1))});
  window.addEventListener("popstate",()=>{if(tabs&&tabs.has(location.hash.slice(1)))active=location.hash.slice(1)});
  const usableRef=()=>ref&&ref.pathname!==path&&!["/login.html","/register.html","/index.html","/"].includes(ref.pathname)&&!ref.pathname.startsWith("/api/");
