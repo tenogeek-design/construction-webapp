@@ -648,7 +648,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function openPage(id) {
     const item = menu.find(x => x.id === id) || menu[0];
-
+    if (activePage !== item.id) {
+      document.dispatchEvent(new CustomEvent("cg:foreman:navigate", {
+        detail: {from: activePage, to: item.id}
+      }));
+    }
     activePage = item.id;
 
     pageTitle.textContent = item.label;
