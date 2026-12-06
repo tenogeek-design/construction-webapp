@@ -267,10 +267,22 @@ body{background:linear-gradient(105deg,rgba(10,20,31,.97),rgba(13,26,40,.93) 62%
 <header class="top">
  <a class="brand" href="/"><span class="symbol" aria-hidden="true"><svg viewBox="0 0 64 64"><path d="M32 5 L60 55 H4 Z" fill="none" stroke="#168ff1" stroke-width="4"/><text x="32" y="47" text-anchor="middle" fill="#dce8f4" font-size="40" font-weight="900">C</text></svg></span><span><strong>CONSTRUCTION <span>GROUP</span></strong><small>PROJECT WORKSPACE</small></span></a>
  <a id="back" class="back" href="/foreman.html#projects">← К списку объектов</a>
+ <a id="apartmentControlShortcut" class="back" href="/apartment-control.html">▥ Контроль квартиры</a>
 </header>
 <div id="message" class="panel" role="status">Загружаем информацию об объекте...</div>
 <section id="page" hidden></section>
 </main>
 <script defer src="/foreman-credits.js?v=20261129-1"></script>
+<script>
+(() => {
+  const id = new URLSearchParams(location.search).get("id");
+  const link = document.getElementById("apartmentControlShortcut");
+  if (link && id && /^[0-9a-f-]{36}$/i.test(id)) {
+    link.href = "/apartment-control.html?id=" + encodeURIComponent(id);
+  } else if (link) {
+    link.hidden = true;
+  }
+})();
+</script>
 </body>
 </html>
